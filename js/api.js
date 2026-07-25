@@ -81,6 +81,70 @@ window.loginUser = loginUser;
 window.fetchEmployees = fetchEmployees;
 window.submitDailyReport = submitDailyReport;
 
+// 5. Add location data and booking mock engine
+const INDONESIA_LOCATIONS = {
+  "Jawa Barat": ["Bandung", "Kab. Bandung", "Sumedang", "Bogor", "Bekasi", "Depok"],
+  "DKI Jakarta": ["Jakarta Pusat", "Jakarta Selatan", "Jakarta Timur", "Jakarta Barat", "Jakarta Utara"],
+  "Jawa Tengah": ["Semarang", "Surakarta", "Magelang", "Banyumas"],
+  "Jawa Timur": ["Surabaya", "Malang", "Kediri", "Batu"]
+};
+
+const COUNTRY_CURRENCIES = [
+  { country: "Malaysia", code: "MYR", rateToIdr: 3500, ticketPriceInForeign: 15 },
+  { country: "Singapore", code: "SGD", rateToIdr: 11800, ticketPriceInForeign: 5 },
+  { country: "Saudi Arabia", code: "SAR", rateToIdr: 4200, ticketPriceInForeign: 12 },
+  { country: "United States", code: "USD", rateToIdr: 15800, ticketPriceInForeign: 3 },
+  { country: "United Kingdom", code: "GBP", rateToIdr: 20100, ticketPriceInForeign: 2.5 }
+];
+
+const SESSION_SLOTS = [
+  // Morning Sessions (09:00 - 11:45, 15m intervals)
+  { id: 'pagi_1', time: '09:00 - 09:15', type: 'Pagi', boardingTime: '08:45', maxCapacity: 70 },
+  { id: 'pagi_2', time: '09:15 - 09:30', type: 'Pagi', boardingTime: '09:00', maxCapacity: 70 },
+  { id: 'pagi_3', time: '09:30 - 09:45', type: 'Pagi', boardingTime: '09:15', maxCapacity: 70 },
+  { id: 'pagi_4', time: '09:45 - 10:00', type: 'Pagi', boardingTime: '09:30', maxCapacity: 70 },
+  { id: 'pagi_5', time: '10:00 - 10:15', type: 'Pagi', boardingTime: '09:45', maxCapacity: 70 },
+  { id: 'pagi_6', time: '10:15 - 10:30', type: 'Pagi', boardingTime: '10:00', maxCapacity: 70 },
+  // Afternoon Sessions (13:00 - 15:00)
+  { id: 'siang_1', time: '13:00 - 13:15', type: 'Siang', boardingTime: '12:45', maxCapacity: 70 },
+  { id: 'siang_2', time: '13:15 - 13:30', type: 'Siang', boardingTime: '13:00', maxCapacity: 70 },
+  { id: 'siang_3', time: '13:30 - 13:45', type: 'Siang', boardingTime: '13:15', maxCapacity: 70 },
+  { id: 'siang_4', time: '13:45 - 14:00', type: 'Siang', boardingTime: '13:30', maxCapacity: 70 }
+];
+
+const BOOKING_DB = {
+  currentUser: null,
+  visitorUser: null,
+  bookings: []
+};
+
+function sendWhatsAppOTP(phone) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve({ success: true, otp: "123456" });
+    }, 800);
+  });
+}
+
+function processBookingPayment(bookingData) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const ticketId = "TKT-" + Math.random().toString(36).substr(2, 8).toUpperCase();
+      const confirmedBooking = { ...bookingData, ticketId, status: "PAID", bookedAt: new Date().toISOString() };
+      BOOKING_DB.bookings.push(confirmedBooking);
+      resolve({ success: true, booking: confirmedBooking });
+    }, 1200);
+  });
+}
+
+window.bookingApi = {
+  INDONESIA_LOCATIONS,
+  COUNTRY_CURRENCIES,
+  SESSION_SLOTS,
+  sendWhatsAppOTP,
+  processBookingPayment
+};
+
 /*
 async function loginUser(email, password) {
   await new Promise(r => setTimeout(r, 600)); // Simulate server delay

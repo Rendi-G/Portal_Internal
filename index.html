@@ -3,37 +3,114 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SaaS Operations Dashboard</title>
-  <!-- Tailwind CSS CDN -->
+  <title>Galeri Edukasi - Cultural & Historical Tour</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Custom UI Polish Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
+  <!-- QR Code Generator Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body class="bg-slate-100 min-h-screen text-slate-800 font-sans">
 
   <!-- ========================================== -->
+  <!-- SCREEN 0: LANDING PAGE                     -->
+  <!-- ========================================== -->
+  <div id="landing-screen" class="min-h-screen flex flex-col justify-between bg-slate-900 text-white relative overflow-hidden">
+    <!-- Background Decorator Glows -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Header Navigation -->
+    <header class="relative z-10 max-w-7xl w-full mx-auto px-6 py-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-indigo-600 text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-lg">GE</div>
+        <div>
+          <h1 class="font-bold text-lg leading-none tracking-wide">Galeri Edukasi</h1>
+          <p class="text-[10px] text-slate-400 mt-0.5">Islamic Cultural & Historical Tour</p>
+        </div>
+      </div>
+      <button id="go-to-login-btn" class="px-4 py-2 text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition flex items-center gap-2 backdrop-blur-md">
+        <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+        <span>Employee Portal</span>
+      </button>
+    </header>
+
+    <!-- Hero Content -->
+    <main class="relative z-10 max-w-4xl mx-auto px-6 py-12 text-center space-y-8 my-auto">
+      <span class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 rounded-full text-xs font-medium">
+        ✨ Interactive Tour Experience
+      </span>
+      <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+        Discover the Rich Heritage of Islamic History
+      </h2>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+        Step into an immersive educational journey. Reserve gallery tickets, book group schedules, and explore rich historic exhibitions seamlessly.
+      </p>
+
+      <!-- Visitor Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+        <button id="start-booking-btn" class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm rounded-xl shadow-lg shadow-indigo-600/30 transition">
+          Book Visit & Tickets
+        </button>
+        <button class="w-full sm:w-auto px-8 py-3.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm rounded-xl transition">
+          View Exhibition Schedule
+        </button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 max-w-7xl w-full mx-auto px-6 py-6 border-t border-slate-800/80 text-center text-xs text-slate-500">
+      &copy; 2026 Galeri Edukasi Operations System. Inspired by Galeri Rasulullah.
+    </footer>
+  </div>
+
+  <!-- ========================================== -->
   <!-- SCREEN A: LOGIN VIEW                       -->
   <!-- ========================================== -->
-  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+  <div id="login-screen" class="hidden min-h-screen flex flex-col items-center justify-center p-4 relative">
+    <!-- Back to Landing Button -->
+    <button id="back-to-landing-btn" class="absolute top-6 left-6 text-xs text-slate-500 hover:text-slate-800 flex items-center gap-1.5 transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+      Back to Landing Page
+    </button>
+
     <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-slate-200">
       <div class="text-center mb-8">
         <div class="inline-flex items-center justify-center w-12 h-12 bg-indigo-600 text-white rounded-xl mb-3 shadow-md">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
         </div>
-        <h1 class="text-2xl font-bold text-slate-900">Welcome Back</h1>
-        <p class="text-sm text-slate-500 mt-1">Sign in to your Operations Dashboard</p>
+        <h1 class="text-2xl font-bold text-slate-900">Employee Login</h1>
+        <p class="text-sm text-slate-500 mt-1">Sign in to access gallery operations</p>
       </div>
 
       <form id="login-form" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email</label>
-          <input type="email" id="email" required placeholder="user@saas.com" value="user@saas.com" 
+          <input type="email" id="email" required placeholder="Enter employee email..." 
             class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm transition">
         </div>
+
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Password</label>
-          <input type="password" id="password" required placeholder="••••••••" value="password123"
-            class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm transition">
+          <div class="relative">
+            <input type="password" id="password" required placeholder="••••••••"
+              class="w-full px-4 py-3 pr-10 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm transition">
+            
+            <!-- Eye Toggle Button -->
+            <button type="button" id="toggle-password-btn" class="absolute right-3 top-3.5 text-slate-400 hover:text-slate-600 focus:outline-none">
+              <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Me Checkbox -->
+        <div class="flex items-center justify-between text-xs pt-1">
+          <label class="flex items-center gap-2 text-slate-600 cursor-pointer">
+            <input type="checkbox" id="remember-me" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4">
+            <span>Remember Me</span>
+          </label>
         </div>
 
         <div id="login-error" class="hidden text-xs text-rose-600 bg-rose-50 p-3 rounded-lg border border-rose-200"></div>
@@ -43,10 +120,23 @@
           <span>Sign In</span>
         </button>
       </form>
-      
-      <p class="text-center text-xs text-slate-400 mt-6">Demo Credentials: <span class="font-mono text-slate-600">user@saas.com / password123</span></p>
     </div>
   </div>
+
+
+    <!-- VISITOR TICKETING SYSTEM MODAL CONTAINER -->
+  <div id="visitor-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden relative animate-fade-in my-8">
+      <button id="close-visitor-modal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-2 rounded-full hover:bg-slate-100 z-10 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="visitor-flow-container" class="p-6 sm:p-8">
+        <!-- Dynamic Views (Login, Signup, Category Select, Ticket Flow, Payment, QR Screen) Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
 
   <!-- ========================================== -->
   <!-- MAIN APP SHELL (Hidden until logged in)   -->
@@ -58,7 +148,7 @@
       <div class="p-6">
         <div class="flex items-center gap-3 mb-8">
           <div class="w-8 h-8 bg-indigo-500 text-white rounded-lg flex items-center justify-center font-bold text-lg">Op</div>
-          <span class="font-bold text-white text-lg tracking-wide">OpsSaaS</span>
+          <span class="font-bold text-white text-lg tracking-wide">Galeri Ops</span>
         </div>
         <nav class="space-y-2">
           <button id="nav-directory" class="nav-link active w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl bg-indigo-600 text-white transition">
@@ -74,7 +164,7 @@
 
       <div class="p-4 border-t border-slate-800 flex items-center justify-between">
         <div class="text-xs">
-          <p id="user-display-name" class="font-semibold text-white">Demo User</p>
+          <p id="user-display-name" class="font-semibold text-white">Employee</p>
           <p class="text-slate-500">Connected to Pi Mock</p>
         </div>
         <button id="logout-btn" class="p-2 text-slate-400 hover:text-rose-400 transition" title="Logout">
@@ -85,12 +175,12 @@
 
     <!-- Main Content Container -->
     <main id="main-content" class="flex-1 p-6 md:p-10 overflow-y-auto">
-      <!-- Screen B & Screen C views will render here dynamically -->
+      <!-- Dynamic Views Render Here -->
     </main>
   </div>
 
   <!-- Load JS Logic -->
-  <script src="js/api.js?v=20260724"></script>
-  <script src="js/app.js?v=20260724"></script>
+  <script src="js/api.js?v=20260724b"></script>
+  <script type="module" src="js/app.js?v=20260724b"></script>
 </body>
 </html>
